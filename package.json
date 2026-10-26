@@ -1,0 +1,28 @@
+{
+  "name": "lopes-cancelamento-nfs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cancelamento em lote de notas fiscais no SAP Business One",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "dist:win": "electron-builder --win zip"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.2.7",
+    "dotenv": "^16.6.1",
+    "exceljs": "^4.4.0"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "br.com.lopes.cancelamentonfs",
+    "productName": "Lopes Cancelamento de notas",
+    "files": ["src/**/*", "assets/**/*", "package.json", "node_modules/**/*"],
+    "win": { "target": "zip", "icon": "assets/icon.ico" },
+    "directories": { "output": "dist" }
+  }
+}
