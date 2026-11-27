@@ -1,23 +1,138 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
-  <title>Lopes | Cancelamento de notas</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <header class="topbar">
-    <div class="brand"><img src="../assets/lopes-logo.png" alt="Lopes"><span class="brand-divider"></span><span class="app-name">Cancelamento de notas fiscais</span></div>
-    <div class="header-actions"><span id="connection" class="connection" role="status"><span class="dot"></span> Verificando SAP...</span><button id="check" class="text-button">Verificar conexão</button><button id="template" class="outline-button">↓ &nbsp; Baixar planilha padrão</button></div>
-  </header>
-  <main>
-    <section class="intro"><div><span class="eyebrow">OPERAÇÃO EM LOTE</span><h1>Cancelamento de notas</h1><p>Importe a planilha, informe o motivo e acompanhe cada retorno do SAP em tempo real.</p></div><div class="step-note"><span>01</span> Preparar lote <span class="arrow">→</span> <span>02</span> Processar <span class="arrow">→</span> <span>03</span> Conferir</div></section>
-    <section class="panel controls" aria-label="Preparar cancelamento"><div class="field"><label for="reason">Motivo do cancelamento <strong>*</strong></label><input id="reason" type="text" maxlength="1000" placeholder="Descreva o motivo que será enviado em Comments"><small>O mesmo motivo será aplicado a todas as notas deste lote.</small></div><div class="file-group"><span class="field-label">Planilha de documentos</span><button id="upload" class="outline-button upload">↥ &nbsp; Anexar planilha .xlsx</button><small id="file-name">Nenhuma planilha selecionada</small></div><button id="process" class="primary-button" disabled>Processar cancelamentos <span>→</span></button></section>
-    <div id="notice" class="notice" role="alert" hidden></div>
-    <section class="panel results" aria-label="Resultados"><div class="results-heading"><div><span class="eyebrow">ACOMPANHAMENTO</span><h2>Documentos do lote</h2></div><span id="count" class="count">0 documentos</span></div><div class="progress-track" role="progressbar" aria-label="Progresso do lote" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><span id="progress-fill"></span></div><div class="stats"><div><span class="stat-label">Lidas na planilha</span><strong id="total">0</strong></div><div><span class="stat-label">Aguardando ou com erro</span><strong id="pending" class="red">0</strong></div><div><span class="stat-label">Canceladas</span><strong id="success" class="green">0</strong></div></div><div class="table-wrap"><table><thead><tr><th>Documento / linha da planilha</th><th>Status do processo</th></tr></thead><tbody id="rows"><tr class="empty"><td colspan="2">Anexe uma planilha para visualizar os documentos aqui.</td></tr></tbody></table></div></section>
-  </main>
-  <script src="renderer.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'"
+    />
+
+    <title>Lopes | Cancelamento de notas</title>
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="../assets/lopes-logo.png" alt="Lopes" />
+        <span class="brand-divider"></span>
+        <span class="app-name">Cancelamento de notas fiscais</span>
+      </div>
+
+      <div class="header-actions">
+        <span id="connection" class="connection" role="status">
+          <span class="dot"></span> Verificando SAP...</span
+        >
+
+        <button id="check" class="text-button">Verificar conexão</button>
+        <button id="template" class="outline-button">
+          ↓ &nbsp; Baixar planilha padrão
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <span class="eyebrow">OPERAÇÃO EM LOTE</span>
+          <h1>Cancelamento de notas</h1>
+          <p>
+            Importe a planilha, informe o motivo e acompanhe cada retorno do SAP
+            em tempo real.
+          </p>
+        </div>
+      </section>
+
+      <section class="panel controls" aria-label="Preparar cancelamento">
+        <div class="field">
+          <label for="reason">Motivo do cancelamento <strong>*</strong></label>
+          <input
+            id="reason"
+            type="text"
+            maxlength="1000"
+            placeholder="Descreva o motivo do cancelamento"
+          />
+          <small>
+            O mesmo motivo será aplicado a todas as notas deste lote.
+          </small>
+        </div>
+
+        <div class="file-group">
+          <span class="field-label">Planilha de documentos</span>
+          <button id="upload" class="outline-button upload">
+            ↥ &nbsp; Anexar planilha .xlsx
+          </button>
+          <small id="file-name">Nenhuma planilha selecionada</small>
+        </div>
+
+        <button id="process" class="primary-button" disabled>
+          Processar cancelamentos <span>→</span>
+        </button>
+      </section>
+
+      <div id="notice" class="notice" role="alert" hidden></div>
+
+      <section class="panel results" aria-label="Resultados">
+        <div class="results-heading">
+          <div>
+            <span class="eyebrow">ACOMPANHAMENTO</span>
+            <h2>Documentos do lote</h2>
+          </div>
+
+          <span id="count" class="count">0 documentos</span>
+        </div>
+
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-label="Progresso do lote"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          id="progress"
+        >
+          <span id="progress-fill"></span>
+        </div>
+
+        <div class="stats">
+          <div>
+            <span class="stat-label">Lidas na planilha</span>
+            <strong id="total">0</strong>
+          </div>
+
+          <div>
+            <span class="stat-label">Aguardando ou com erro</span>
+            <strong id="pending" class="red">0</strong>
+          </div>
+
+          <div>
+            <span class="stat-label">Canceladas</span>
+            <strong id="success" class="green">0</strong>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Documento</th>
+                <th>Status do processo</th>
+              </tr>
+            </thead>
+
+            <tbody id="rows">
+              <tr class="empty">
+                <td colspan="2">
+                  Anexe uma planilha para visualizar os documentos aqui.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="renderer.js"></script>
+  </body>
 </html>
