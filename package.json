@@ -21,8 +21,25 @@
   "build": {
     "appId": "br.com.lopes.cancelamentonfs",
     "productName": "Lopes Cancelamento de notas",
-    "files": ["src/**/*", "assets/**/*", "package.json", "node_modules/**/*"],
-    "win": { "target": "zip", "icon": "assets/icon.ico" },
-    "directories": { "output": "dist" }
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": "zip",
+      "icon": "assets/icon.ico"
+    },
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "allowScripts": {
+    "electron@38.8.6": true,
+    "electron-winstaller@5.4.0": true
+  },
+  "overrides": {
+    "yauzl": "^3.3.1"
   }
 }
